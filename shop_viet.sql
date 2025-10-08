@@ -1,19 +1,13 @@
--- Tạo database nếu chưa tồn tại
-CREATE DATABASE IF NOT EXISTS shop_viet;
 USE shop_viet;
 
--- =============================================
--- Bảng: user (Người dùng)
--- Quản lý tài khoản chung cho cả người mua và người bán
--- =============================================
 CREATE TABLE `user` (
   `id` BIGINT NOT NULL AUTO_INCREMENT,
   `firstName` VARCHAR(50),
   `lastName` VARCHAR(50),
   `mobile` VARCHAR(15),
   `email` VARCHAR(50) NOT NULL,
-  `passwordHash` VARCHAR(255) NOT NULL, -- Tăng độ dài để hỗ trợ các thuật toán băm hiện đại
-  `role` TINYINT(1) NOT NULL DEFAULT 0, -- 0: Buyer, 1: Seller
+  `passwordHash` VARCHAR(255) NOT NULL,
+  `role` TINYINT(1) NOT NULL DEFAULT 0, 
   `registeredAt` DATETIME NOT NULL,
   `lastLogin` DATETIME,
   `profile` TEXT,
@@ -96,7 +90,6 @@ CREATE TABLE `product_tag` (
   FOREIGN KEY (`productId`) REFERENCES `product`(`id`) ON DELETE CASCADE,
   FOREIGN KEY (`tagId`) REFERENCES `tag`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
 -- =============================================
 -- Bảng: order (Đơn hàng)
 -- Bảng mới, rất quan trọng
@@ -112,7 +105,6 @@ CREATE TABLE `order` (
   PRIMARY KEY (`id`),
   FOREIGN KEY (`buyerId`) REFERENCES `user`(`id`) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
 -- =============================================
 -- Bảng: order_item (Chi tiết đơn hàng)
 -- Mỗi đơn hàng có thể chứa nhiều sản phẩm từ nhiều shop
@@ -129,7 +121,6 @@ CREATE TABLE `order_item` (
   FOREIGN KEY (`productId`) REFERENCES `product`(`id`) ON DELETE RESTRICT,
   FOREIGN KEY (`shopId`) REFERENCES `shop`(`id`) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
 -- =============================================
 -- Bảng: product_review (Đánh giá sản phẩm)
 -- Thay thế cho `post_comment`
